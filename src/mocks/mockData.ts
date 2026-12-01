@@ -1,0 +1,261 @@
+import type { Database } from "../types/database";
+
+// Demo/mock data for the Client Project Tracker. Mirrors the scenarios in
+// supabase/seed.sql. Not imported by the running app (the frontend talks to
+// Supabase), but kept type-accurate against the generated schema.
+
+export type MockProjectRow = Database["public"]["Tables"]["projects"]["Row"];
+export type MockMilestoneRow = Database["public"]["Tables"]["milestones"]["Row"];
+export type MockStatusEventRow = Database["public"]["Tables"]["status_events"]["Row"];
+
+export const MOCK_PROJECTS: MockProjectRow[] = [
+  {
+    id: 1,
+    uuid: "00000000-0000-0000-0000-000000000101",
+    name: "Wind Farm Monitoring",
+    client: "Kestrel Energy",
+    description: "IoT sensor and telemetry pipeline for the Altamaha wind farm.",
+    deadline: "2026-12-15",
+    status: "in_progress",
+    created_at: "2026-09-01T09:00:00Z",
+    updated_at: "2026-11-21T09:00:00Z",
+  },
+  {
+    id: 2,
+    uuid: "00000000-0000-0000-0000-000000000102",
+    name: "SCADA Security Audit",
+    client: "Kestrel Energy",
+    description: "Posture assessment and remediation plan for the SCADA fleet.",
+    deadline: "2026-11-16",
+    status: "completed",
+    created_at: "2026-08-15T09:00:00Z",
+    updated_at: "2026-11-19T09:00:00Z",
+  },
+  {
+    id: 3,
+    uuid: "00000000-0000-0000-0000-000000000103",
+    name: "Patient Portal Redesign",
+    client: "Lumen Health",
+    description: "Patient-facing appointment portal redesign.",
+    deadline: "2026-12-20",
+    status: "on_hold",
+    created_at: "2026-10-01T09:00:00Z",
+    updated_at: "2026-11-26T09:00:00Z",
+  },
+  {
+    id: 4,
+    uuid: "00000000-0000-0000-0000-000000000104",
+    name: "Telehealth Scheduling API",
+    client: "Lumen Health",
+    description: "Scheduling service for telehealth visits.",
+    deadline: null,
+    status: "planning",
+    created_at: "2026-11-02T09:00:00Z",
+    updated_at: "2026-11-02T09:00:00Z",
+  },
+  {
+    id: 5,
+    uuid: "00000000-0000-0000-0000-000000000105",
+    name: "Warehouse Barcode Rollout",
+    client: "Aster Logistics",
+    description: "Barcode scanning rollout across the Memphis hub.",
+    deadline: "2026-11-02",
+    status: "in_progress",
+    created_at: "2026-09-20T09:00:00Z",
+    updated_at: "2026-10-27T09:00:00Z",
+  },
+  {
+    id: 6,
+    uuid: "00000000-0000-0000-0000-000000000106",
+    name: "Last-Mile Route Optimization",
+    client: "Aster Logistics",
+    description: "Route planning software for last-mile delivery.",
+    deadline: "2026-12-05",
+    status: "in_progress",
+    created_at: "2026-10-10T09:00:00Z",
+    updated_at: "2026-11-28T09:00:00Z",
+  },
+  {
+    id: 7,
+    uuid: "00000000-0000-0000-0000-000000000107",
+    name: "POS Migration",
+    client: "Northwind Retail",
+    description: "Point-of-sale platform migration.",
+    deadline: "2026-11-22",
+    status: "in_progress",
+    created_at: "2026-09-05T09:00:00Z",
+    updated_at: "2026-11-06T09:00:00Z",
+  },
+  {
+    id: 8,
+    uuid: "00000000-0000-0000-0000-000000000108",
+    name: "Store Launch Program",
+    client: "Northwind Retail",
+    description: "Program to launch twelve new store locations.",
+    deadline: "2026-12-30",
+    status: "planning",
+    created_at: "2026-11-12T09:00:00Z",
+    updated_at: "2026-11-12T09:00:00Z",
+  },
+];
+
+export const MOCK_MILESTONES: MockMilestoneRow[] = [
+  // Wind Farm Monitoring
+  {
+    id: 1,
+    uuid: "00000000-0000-0000-0000-000000000201",
+    project_id: 1,
+    title: "Sensor array installed",
+    due_date: "2026-11-29",
+    completed_at: "2026-11-21T12:00:00Z",
+  },
+  {
+    id: 2,
+    uuid: "00000000-0000-0000-0000-000000000202",
+    project_id: 1,
+    title: "Data ingestion pipeline",
+    due_date: "2026-12-20",
+    completed_at: null,
+  },
+  // SCADA Security Audit
+  {
+    id: 3,
+    uuid: "00000000-0000-0000-0000-000000000203",
+    project_id: 2,
+    title: "Vulnerability assessment",
+    due_date: "2026-11-10",
+    completed_at: "2026-11-02T08:00:00Z",
+  },
+  {
+    id: 4,
+    uuid: "00000000-0000-0000-0000-000000000204",
+    project_id: 2,
+    title: "Remediation verification",
+    due_date: "2026-11-05",
+    completed_at: "2026-11-19T08:00:00Z",
+  },
+  // Patient Portal Redesign
+  {
+    id: 5,
+    uuid: "00000000-0000-0000-0000-000000000205",
+    project_id: 3,
+    title: "Accessibility audit",
+    due_date: "2026-12-13",
+    completed_at: "2026-11-27T10:00:00Z",
+  },
+  {
+    id: 6,
+    uuid: "00000000-0000-0000-0000-000000000206",
+    project_id: 3,
+    title: "Design system refresh",
+    due_date: "2026-12-28",
+    completed_at: null,
+  },
+  // Warehouse Barcode Rollout
+  {
+    id: 7,
+    uuid: "00000000-0000-0000-0000-000000000207",
+    project_id: 5,
+    title: "Scanner hardware procurement",
+    due_date: "2026-10-24",
+    completed_at: "2026-11-01T08:00:00Z",
+  },
+  {
+    id: 8,
+    uuid: "00000000-0000-0000-0000-000000000208",
+    project_id: 5,
+    title: "Label printer rollout",
+    due_date: "2026-10-27",
+    completed_at: null,
+  },
+  // Last-Mile Route Optimization
+  {
+    id: 9,
+    uuid: "00000000-0000-0000-0000-000000000209",
+    project_id: 6,
+    title: "Route engine prototype",
+    due_date: "2026-11-20",
+    completed_at: "2026-11-16T08:00:00Z",
+  },
+  {
+    id: 10,
+    uuid: "00000000-0000-0000-0000-00000000020a",
+    project_id: 6,
+    title: "Driver app beta",
+    due_date: "2026-12-30",
+    completed_at: null,
+  },
+  // POS Migration
+  {
+    id: 11,
+    uuid: "00000000-0000-0000-0000-00000000020b",
+    project_id: 7,
+    title: "Legacy system decommission",
+    due_date: "2026-11-28",
+    completed_at: null,
+  },
+  {
+    id: 12,
+    uuid: "00000000-0000-0000-0000-00000000020c",
+    project_id: 7,
+    title: "Parallel run validation",
+    due_date: "2026-12-20",
+    completed_at: null,
+  },
+  // Store Launch Program
+  {
+    id: 13,
+    uuid: "00000000-0000-0000-0000-00000000020d",
+    project_id: 8,
+    title: "Location fit assessments",
+    due_date: "2027-01-15",
+    completed_at: null,
+  },
+  {
+    id: 14,
+    uuid: "00000000-0000-0000-0000-00000000020e",
+    project_id: 8,
+    title: "Hiring ramp",
+    due_date: "2027-03-01",
+    completed_at: null,
+  },
+];
+
+export const MOCK_STATUS_EVENTS: MockStatusEventRow[] = [
+  {
+    id: 1,
+    uuid: "00000000-0000-0000-0000-000000000301",
+    project_id: 1,
+    from_status: "planning",
+    to_status: "in_progress",
+    note: "Kickoff complete",
+    created_at: "2026-11-21T09:00:00Z",
+  },
+  {
+    id: 2,
+    uuid: "00000000-0000-0000-0000-000000000302",
+    project_id: 2,
+    from_status: "planning",
+    to_status: "in_progress",
+    note: "Kickoff complete",
+    created_at: "2026-11-02T09:00:00Z",
+  },
+  {
+    id: 3,
+    uuid: "00000000-0000-0000-0000-000000000303",
+    project_id: 2,
+    from_status: "in_progress",
+    to_status: "completed",
+    note: "Audit passed, remediation verified",
+    created_at: "2026-11-19T09:00:00Z",
+  },
+  {
+    id: 4,
+    uuid: "00000000-0000-0000-0000-000000000304",
+    project_id: 3,
+    from_status: "in_progress",
+    to_status: "on_hold",
+    note: "Vendor dependency slipped",
+    created_at: "2026-11-26T09:00:00Z",
+  },
+];
