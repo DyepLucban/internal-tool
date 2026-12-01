@@ -58,10 +58,6 @@ export function DashboardPage() {
           <p className="stat-value">{atRiskOrCritical}</p>
           <p className="stat-label">At risk or critical</p>
         </div>
-        <div className="stat-card">
-          <p className="stat-value">{atRiskOrCritical}</p>
-          <p className="stat-label">At risk or critical</p>
-        </div>
       </section>
 
       <section className="filters" aria-label="Project filters">
