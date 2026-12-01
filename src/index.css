@@ -1,0 +1,453 @@
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --border: #e3e6eb;
+  --text: #1f2430;
+  --muted: #667085;
+  --primary: #2563eb;
+  --primary-soft: #eff4ff;
+  --critical: #d92d20;
+  --critical-soft: #fef3f2;
+  --at-risk: #d97706;
+  --at-risk-soft: #fffaeb;
+  --on-track: #067647;
+  --on-track-soft: #ecfdf3;
+  --paused: #475467;
+  --paused-soft: #f2f4f7;
+  --completed: #175cd3;
+  --completed-soft: #eff4ff;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- stats ---------- */
+
+.stats {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 20px;
+  min-width: 180px;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- filters ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.filters select,
+.filters input,
+.milestone input,
+.status-form select,
+.status-form textarea {
+  font: inherit;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--surface);
+}
+
+.filters select:focus,
+.status-form select:focus,
+.status-form textarea:focus,
+.milestone input:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ---------- buttons / forms ---------- */
+
+.button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--ghost {
+  background: var(--surface);
+  color: var(--primary);
+}
+
+.status-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.status-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.status-form__note {
+  flex: 1 1 320px;
+  min-width: 240px;
+}
+
+.status-form textarea {
+  height: 40px;
+  resize: vertical;
+}
+
+.form-error {
+  color: var(--critical);
+}
+
+/* ---------- table ---------- */
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fafbfc;
+}
+
+/* ---------- badges ---------- */
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.health-badge,
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.health-badge--completed,
+.status-badge--completed {
+  background: var(--completed-soft);
+  color: var(--completed);
+}
+
+.health-badge--paused,
+.status-badge--on_hold {
+  background: var(--paused-soft);
+  color: var(--paused);
+}
+
+.health-badge--critical {
+  background: var(--critical-soft);
+  color: var(--critical);
+}
+
+.health-badge--at_risk {
+  background: var(--at-risk-soft);
+  color: var(--at-risk);
+}
+
+.health-badge--on_track {
+  background: var(--on-track-soft);
+  color: var(--on-track);
+}
+
+.status-badge--planning {
+  background: var(--paused-soft);
+  color: var(--paused);
+}
+
+.status-badge--in_progress {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ---------- progress ---------- */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #eceff3;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.progress-label {
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+.progress--none {
+  color: var(--muted);
+}
+
+/* ---------- states ---------- */
+
+.state {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.state h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+
+.state--error {
+  color: var(--critical);
+}
+
+.state button {
+  margin-top: 8px;
+}
+
+/* ---------- detail ---------- */
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.project-header h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+}
+
+.project-description {
+  margin: 16px 0 0;
+  max-width: 720px;
+}
+
+.detail-section {
+  margin-top: 32px;
+}
+
+.detail-section h2 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.milestone-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.milestone {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.milestone:last-child {
+  border-bottom: none;
+}
+
+.milestone label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.milestone input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  border-left: 2px solid var(--border);
+  padding: 0 0 16px 20px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.timeline-event {
+  margin: 0;
+  font-weight: 600;
+}
+
+.summary blockquote {
+  margin: 16px 0;
+  padding: 16px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.fallback-note {
+  background: var(--at-risk-soft);
+  color: var(--at-risk);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
